@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-AestheticFinder | Seoul's Authentic Aesthetic & Head Spas</title>
+  <meta name="description"
+    content="Discover trusted non-medical aesthetic shops in Gangnam, Myeongdong, and Hongdae. Book directly via Instagram, WeChat, or WhatsApp.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Luxury Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700;1,800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            luxury: {
+              50: '#FDFBF7',
+              100: '#F5ECE1',
+              200: '#E8D5BF',
+              300: '#D5B695',
+              400: '#C2986E',
+              500: '#AF7A4B',
+              600: '#946137',
+              700: '#754B2A',
+              800: '#57361F',
+              900: '#3D2515',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .glass-effect {
+      background: rgba(253, 251, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Tag Active Style */
+    .tag-btn.active {
+      background-color: #946137;
+      color: #ffffff;
+      border-color: #946137;
+      box-shadow: 0 2px 6px rgba(148, 97, 55, 0.25);
+    }
+
+    .tag-btn {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      z-index: 25;
+    }
+
+    /* Sidebar and clickability pointer events fixes */
+    .sidebar-container {
+      position: relative !important;
+      z-index: 100 !important;
+      pointer-events: auto !important;
+    }
+
+    .sidebar-container button,
+    .sidebar-container input[type="checkbox"],
+    .sidebar-container label {
+      cursor: pointer !important;
+      position: relative !important;
+      z-index: 101 !important;
+      pointer-events: auto !important;
+    }
+
+    /* Language Button Active Style */
+    .lang-btn.active {
+      background-color: #F5ECE1;
+      color: #754B2A;
+      border-color: #AF7A4B;
+      font-weight: 600;
+    }
+
+    /* Concierge Chips Active Styling */
+    .concierge-chip.active {
+      background-color: #F5ECE1;
+      color: #754B2A;
+      border-color: #AF7A4B;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(148, 97, 55, 0.12);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-luxury-50 text-stone-800 font-sans min-h-screen selection:bg-luxury-200 selection:text-luxury-900 flex flex-col relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass-effect border-b border-stone-200/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span
+          class="w-9 h-9 rounded-xl bg-gradient-to-tr from-luxury-700 to-luxury-400 flex items-center justify-center text-white font-serif font-bold text-lg shadow-md shadow-luxury-700/20 group-hover:scale-105 transition-transform duration-300">
+          K
+        </span>
+        <span
+          class="text-xl md:text-2xl font-serif font-semibold text-stone-900 tracking-tight group-hover:text-luxury-700 transition-colors duration-300">
+          K-Aesthetic<span class="font-sans font-light text-luxury-600">Finder</span>
+        </span>
+      </a>
+
+      <!-- Header Language Switcher (Globe Icon + English / 中文 Switcher) -->
+      <div class="flex items-center bg-white/90 border border-stone-200/80 rounded-full p-1 shadow-sm">
+        <div class="flex items-center justify-center pl-2.5 pr-1.5 text-luxury-600">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+            stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.856.12-1.685.344-2.47" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="header-lang-en"
+            class="header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-luxury-700 text-white shadow-sm">
+            English
+          </button>
+          <button id="header-lang-zh"
+            class="header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100">
+            中文
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section
+    class="relative bg-gradient-to-br from-stone-100 via-luxury-50 to-luxury-100/30 py-12 md:py-16 border-b border-stone-200/40 px-4">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+
+      <!-- Eyebrow Badge -->
+      <span id="hero-badge"
+        class="inline-block text-xs uppercase tracking-widest text-luxury-600 font-semibold mb-3">SEOUL SPA & BEAUTY
+        GUIDE</span>
+
+      <!-- High Weight (font-extrabold) 2-Line Balanced Main Title -->
+      <h1 id="hero-title"
+        class="text-3xl md:text-5xl font-serif font-extrabold text-stone-900 tracking-tight leading-snug mb-4 max-w-4xl mx-auto">
+        Seoul's Authentic <br class="hidden sm:inline">
+        <span class="italic font-extrabold text-luxury-700">Aesthetic & Head Spas</span>
+      </h1>
+
+      <!-- Subtitle with Precise Line Break -->
+      <p id="hero-subtitle"
+        class="text-stone-600 max-w-2xl mx-auto text-sm md:text-base font-light leading-relaxed mb-8">
+        Discover trusted non-medical aesthetic shops in Gangnam, Myeongdong, and Hongdae.<br class="hidden sm:inline">
+        Book directly via Instagram, WeChat, or WhatsApp.
+      </p>
+
+      <!-- Quick Aesthetic Match Card -->
+      <div
+        class="max-w-3xl mx-auto bg-white/95 rounded-3xl p-6 md:p-8 border border-luxury-200/80 shadow-2xl shadow-luxury-900/10 backdrop-blur-md text-left space-y-6">
+
+        <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+          <div class="flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-full bg-luxury-100 text-luxury-700 font-bold text-xs flex items-center justify-center">✦</span>
+            <h3 id="concierge-card-title"
+              class="font-sans font-semibold text-xs md:text-sm uppercase tracking-wider text-stone-900">QUICK AESTHETIC
+              MATCH</h3>
+          </div>
+          <span id="concierge-card-step-badge"
+            class="text-[10px] md:text-[11px] font-semibold text-luxury-600 uppercase tracking-widest bg-luxury-50 px-3 py-1 rounded-full border border-luxury-200/50">3-Step
+            Match</span>
+        </div>
+
+        <!-- Step 1: Language -->
+        <div class="space-y-2">
+          <span id="concierge-step1-label"
+            class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">STEP 1. SUPPORTED
+            LANGUAGES</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-concierge-lang="en"
+              class="concierge-lang-btn concierge-chip active py-2.5 px-4 text-xs font-semibold rounded-xl border border-stone-200 transition-all text-center">
+              English
+            </button>
+            <button type="button" data-concierge-lang="zh"
+              class="concierge-lang-btn concierge-chip py-2.5 px-4 text-xs font-semibold rounded-xl border border-stone-200 bg-white text-stone-600 hover:border-luxury-300 transition-all text-center">
+              中文
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Location -->
+        <div class="space-y-2">
+          <span id="concierge-step2-label"
+            class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">STEP 2. SELECT LOCATION</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-concierge-region="Gangnam"
+              class="concierge-region-chip concierge-chip active px-4 py-2 text-xs font-medium rounded-xl border border-stone-200 transition-all">
+              <span class="region-chip-label">📍 Gangnam</span>
+            </button>
+            <button type="button" data-concierge-region="Myeongdong"
+              class="concierge-region-chip concierge-chip active px-4 py-2 text-xs font-medium rounded-xl border border-stone-200 transition-all">
+              <span class="region-chip-label">📍 Myeongdong</span>
+            </button>
+            <button type="button" data-concierge-region="Hongdae"
+              class="concierge-region-chip concierge-chip active px-4 py-2 text-xs font-medium rounded-xl border border-stone-200 transition-all">
+              <span class="region-chip-label">📍 Hongdae</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Treatment Care -->
+        <div class="space-y-2">
+          <span id="concierge-step3-label"
+            class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">STEP 3. TREATMENT CARE</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-concierge-concern="Facial Contour (Gyungrak)"
+              class="concierge-concern-chip concierge-chip px-3 py-2 text-xs font-medium rounded-xl border border-stone-200 bg-white text-stone-700 hover:border-luxury-300 transition-all text-center">
+              <span class="concern-chip-label">Facial Contour</span>
+            </button>
+            <button type="button" data-concierge-concern="Head Spa & Scalp"
+              class="concierge-concern-chip concierge-chip px-3 py-2 text-xs font-medium rounded-xl border border-stone-200 bg-white text-stone-700 hover:border-luxury-300 transition-all text-center">
+              <span class="concern-chip-label">Head Spa & Scalp</span>
+            </button>
+            <button type="button" data-concierge-concern="Facial Skincare"
+              class="concierge-concern-chip concierge-chip px-3 py-2 text-xs font-medium rounded-xl border border-stone-200 bg-white text-stone-700 hover:border-luxury-300 transition-all text-center">
+              <span class="concern-chip-label">Facial Skincare</span>
+            </button>
+            <button type="button" data-concierge-concern="Body Care"
+              class="concierge-concern-chip concierge-chip px-3 py-2 text-xs font-medium rounded-xl border border-stone-200 bg-white text-stone-700 hover:border-luxury-300 transition-all text-center">
+              <span class="concern-chip-label">Body Care</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Submit Button (Symmetric Diamonds ✦ Text ✦) -->
+        <div class="pt-2">
+          <button id="concierge-submit-btn" type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-luxury-800 via-luxury-700 to-luxury-900 hover:from-luxury-700 hover:to-luxury-800 text-white font-serif font-semibold text-sm md:text-base tracking-wide shadow-xl shadow-luxury-800/20 hover:shadow-2xl hover:scale-[1.005] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span id="concierge-submit-text">✦ Find My Aesthetic Shop ✦</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+      <!-- Filter Section Sidebar -->
+      <aside class="lg:col-span-1 space-y-4 sticky top-24 self-start flex-shrink-0 sidebar-container">
+        <div class="bg-white rounded-3xl p-5 border border-stone-200/60 shadow-xl shadow-stone-100/50 space-y-4">
+
+          <!-- Filter Title & Clear Button -->
+          <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+            <h2 id="filter-header-title" class="text-base font-serif font-semibold text-stone-900">Filters</h2>
+            <button id="clear-filters-btn"
+              class="text-xs text-luxury-600 hover:text-luxury-800 font-medium transition-colors hover:underline">
+              Clear all
+            </button>
+          </div>
+
+          <!-- Language Support Filter -->
+          <div class="space-y-2.5">
+            <label id="filter-lang-label"
+              class="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider">SUPPORTED
+              LANGUAGES</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-lang="all"
+                class="lang-btn active px-2 py-1.5 text-xs font-medium rounded-xl border border-stone-200 text-stone-600 transition-all text-center">
+                All
+              </button>
+              <button data-lang="en"
+                class="lang-btn px-2 py-1.5 text-xs font-medium rounded-xl border border-stone-200 text-stone-600 hover:border-luxury-300 transition-all text-center">
+                English
+              </button>
+              <button data-lang="zh"
+                class="lang-btn px-2 py-1.5 text-xs font-medium rounded-xl border border-stone-200 text-stone-600 hover:border-luxury-300 transition-all text-center">
+                中文
+              </button>
+            </div>
+          </div>
+
+          <!-- Region Filter Checkboxes -->
+          <div class="space-y-2.5">
+            <label id="filter-region-label"
+              class="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider">REGION</label>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2.5 cursor-pointer group">
+                <input type="checkbox"
+                  class="region-checkbox w-3.5 h-3.5 rounded border-stone-300 text-luxury-600 focus:ring-luxury-500 accent-luxury-600"
+                  value="Gangnam" checked>
+                <span id="region-gangnam-text"
+                  class="text-xs text-stone-600 group-hover:text-stone-900 transition-colors">Gangnam</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer group">
+                <input type="checkbox"
+                  class="region-checkbox w-3.5 h-3.5 rounded border-stone-300 text-luxury-600 focus:ring-luxury-500 accent-luxury-600"
+                  value="Myeongdong" checked>
+                <span id="region-myeongdong-text"
+                  class="text-xs text-stone-600 group-hover:text-stone-900 transition-colors">Myeongdong</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer group">
+                <input type="checkbox"
+                  class="region-checkbox w-3.5 h-3.5 rounded border-stone-300 text-luxury-600 focus:ring-luxury-500 accent-luxury-600"
+                  value="Hongdae" checked>
+                <span id="region-hongdae-text"
+                  class="text-xs text-stone-600 group-hover:text-stone-900 transition-colors">Hongdae</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Skin & Body Concerns Filter Tags -->
+          <div class="space-y-2.5">
+            <label id="filter-concerns-label"
+              class="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider">TREATMENT CARE</label>
+            <div class="flex flex-col gap-1.5">
+              <button data-concern="Facial Contour (Gyungrak)"
+                class="tag-btn text-left px-3 py-2 text-xs rounded-xl border border-stone-200 bg-white text-stone-700 font-medium transition-all hover:border-luxury-300 flex items-center justify-between">
+                <span class="concern-sidebar-label">Facial Contour (Gyungrak)</span>
+              </button>
+              <button data-concern="Head Spa & Scalp"
+                class="tag-btn text-left px-3 py-2 text-xs rounded-xl border border-stone-200 bg-white text-stone-700 font-medium transition-all hover:border-luxury-300 flex items-center justify-between">
+                <span class="concern-sidebar-label">Head Spa & Scalp</span>
+              </button>
+              <button data-concern="Facial Skincare"
+                class="tag-btn text-left px-3 py-2 text-xs rounded-xl border border-stone-200 bg-white text-stone-700 font-medium transition-all hover:border-luxury-300 flex items-center justify-between">
+                <span class="concern-sidebar-label">Facial Skincare</span>
+              </button>
+              <button data-concern="Body Care"
+                class="tag-btn text-left px-3 py-2 text-xs rounded-xl border border-stone-200 bg-white text-stone-700 font-medium transition-all hover:border-luxury-300 flex items-center justify-between">
+                <span class="concern-sidebar-label">Body Care</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Booking Assistant Independent Card -->
+        <div
+          class="booking-assistant-card bg-white rounded-3xl p-5 border border-luxury-200/80 shadow-xl shadow-luxury-900/5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span
+              class="w-5 h-5 rounded-full bg-luxury-100 text-luxury-700 font-bold text-[10px] flex items-center justify-center">💬</span>
+            <h3 id="booking-assistant-title"
+              class="font-sans font-semibold text-xs uppercase tracking-wider text-stone-900">BOOKING ASSISTANT</h3>
+          </div>
+          <p id="booking-assistant-subtext" class="text-stone-500 text-[11px] font-light leading-snug">
+            Not sure what to text? Copy our standard template for Instagram, WeChat, or WhatsApp bookings!
+          </p>
+          <button id="copy-template-btn" onclick="copyBookingTemplate()" type="button"
+            class="w-full py-2.5 px-3 rounded-xl bg-luxury-700 hover:bg-luxury-800 text-white font-semibold text-xs transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99]">
+            <span id="copy-btn-text">Copy Message Template</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Result Section -->
+      <section id="results-section" class="lg:col-span-3 space-y-6 scroll-mt-24">
+
+        <!-- Results Controls (Counter & Sorting) -->
+        <div
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white/60 p-4 rounded-2xl border border-stone-200/40">
+          <div>
+            <h3 id="results-title" class="text-lg font-serif font-semibold text-stone-900">Recommended Aesthetic Shops
+            </h3>
+            <p id="shop-count-label" class="text-xs text-stone-500 mt-0.5">Showing 5 authentic spa shops</p>
+          </div>
+
+          <!-- Sort Options -->
+          <div class="flex items-center gap-2">
+            <label id="sort-label" for="sort-select" class="text-xs text-stone-500 font-semibold whitespace-nowrap">Sort
+              by:</label>
+            <select id="sort-select"
+              class="bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 focus:outline-none focus:border-luxury-400 cursor-pointer shadow-sm">
+              <option id="opt-subway" value="subway">Subway Distance</option>
+              <option id="opt-rating" value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Shop Cards Container -->
+        <div id="shop-list-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- Dynamic shop cards inserted via JS -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 py-12 mt-16 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+      <p class="text-base font-serif font-semibold text-white tracking-wide">K-AestheticFinder</p>
+      <p id="footer-desc" class="text-xs max-w-lg mx-auto text-stone-400 font-light leading-relaxed">
+        Connecting international travelers with non-medical aesthetic, Gyungrak, scalp, and relaxation spa shops in
+        Seoul.
+      </p>
+      <p class="text-[10px] text-stone-600 pt-2">
+        &copy; 2026 K-AestheticFinder. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-notification"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[9999] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div
+      style="background-color: #1e1e1e; border-radius: 9999px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);"
+      class="text-white px-6 py-3 text-xs font-semibold flex items-center gap-3 border border-stone-800">
+      <span
+        style="background-color: #10b981;"
+        class="w-5 h-5 rounded-full text-white font-bold text-xs flex items-center justify-center flex-shrink-0">✔</span>
+      <span id="toast-text" class="tracking-wide">Booking template copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // -------------------------------------------------------------
+    // Multilingual Translations i18n Dictionary
+    // -------------------------------------------------------------
+    const translations = {
+      en: {
+        heroBadge: "SEOUL SPA & BEAUTY GUIDE",
+        heroTitle: 'Seoul\'s Authentic <br class="hidden sm:inline"><span class="italic font-extrabold text-luxury-700">Aesthetic & Head Spas</span>',
+        heroSubtitle: 'Discover trusted non-medical aesthetic shops in Gangnam, Myeongdong, and Hongdae.<br class="hidden sm:inline"> Book directly via Instagram, WeChat, or WhatsApp.',
+        conciergeTitle: "QUICK AESTHETIC MATCH",
+        conciergeStepBadge: "3-Step Match",
+        conciergeStep1: "STEP 1. SUPPORTED LANGUAGES",
+        conciergeStep2: "STEP 2. SELECT LOCATION",
+        conciergeStep3: "STEP 3. TREATMENT CARE",
+        conciergeSubmit: "✦ Find My Aesthetic Shop ✦",
+        filterHeader: "Filters",
+        clearAll: "Clear all",
+        filterLangLabel: "SUPPORTED LANGUAGES",
+        langAll: "All",
+        langEn: "English",
+        langZh: "中文",
+        filterRegionLabel: "REGION",
+        regionGangnam: "Gangnam",
+        regionMyeongdong: "Myeongdong",
+        regionHongdae: "Hongdae",
+        filterConcernsLabel: "TREATMENT CARE",
+        bookingAssistantTitle: "BOOKING ASSISTANT",
+        bookingAssistantSubtext: "Not sure what to text? Copy our standard template for Instagram, WeChat, or WhatsApp bookings!",
+        copyTemplateBtn: "Copy Message Template",
+        // Chinese translation will be updated separately
+        resultsTitle: "Recommended Aesthetic Shops",
+        showingCount: (count) => `Showing ${count} authentic spa shop${count !== 1 ? 's' : ''}`,
+        sortBy: "Sort by:",
+        sortSubway: "Subway Distance",
+        sortRating: "Highest Rated",
+        noShopsTitle: "No Shops Found",
+        noShopsDesc: "No aesthetics found matching your criteria. (선택한 조건에 맞는 숍이 없습니다)",
+        resetBtn: "Reset All Filters",
+        viewGoogleMaps: "📍 View on Google Maps",
+        bookVia: "Book via Channel:",
+        footerDesc: "Connecting international travelers with non-medical aesthetic, Gyungrak, scalp, and relaxation spa shops in Seoul.",
+        supportsText: "Supports:",
+        conciergeChips: {
+          gangnam: "📍 Gangnam",
+          myeongdong: "📍 Myeongdong",
+          hongdae: "📍 Hongdae",
+          gyungrak: "Facial Contour",
+          headspa: "Head Spa & Scalp",
+          skincare: "Facial Skincare",
+          bodycare: "Body Care"
+        }
+      },
+      zh: {
+        heroBadge: "首尔水疗与美容指南",
+        heroTitle: '首尔正宗 <br class="hidden sm:inline"><span class="italic font-extrabold text-luxury-700">韩式美容与头部水疗</span>',
+        heroSubtitle: '探索江南、明洞和弘大值得信赖的非医疗美容店家。<br class="hidden sm:inline"> 可通过 Instagram, 微信 (WeChat) 或 WhatsApp 直接预约。',
+        conciergeTitle: "快捷水疗美业匹配",
+        conciergeStepBadge: "3步快速匹配",
+        conciergeStep1: "第1步：选择支持语言",
+        conciergeStep2: "第2步：选择区域",
+        conciergeStep3: "第3步：选择护理项目",
+        conciergeSubmit: "✦ 立即查找我的专属水疗店家 ✦",
+        filterHeader: "筛选条件",
+        clearAll: "重置全部",
+        filterLangLabel: "支持语言",
+        langAll: "全部",
+        langEn: "English",
+        langZh: "中文",
+        filterRegionLabel: "区域",
+        regionGangnam: "江南",
+        regionMyeongdong: "明洞",
+        regionHongdae: "弘大",
+        filterConcernsLabel: "护理项目",
+        bookingAssistantTitle: "预约咨询助手",
+        bookingAssistantSubtext: "不知道如何发消息？一键复制 Instagram、微信和 WhatsApp 预约文本！",
+        copyTemplateBtn: "复制预约文本",
+        resultsTitle: "为您推荐的韩式美容店家",
+        showingCount: (count) => `共为您找到 ${count} 家正宗水疗店家`,
+        sortBy: "排序方式:",
+        sortSubway: "距离地铁站最近",
+        sortRating: "评分最高",
+        noShopsTitle: "未找到匹配店家",
+        noShopsDesc: "未找到符合所选条件的店家。 (선택한 조건에 맞는 숍이 없습니다)",
+        resetBtn: "重置所有筛选",
+        viewGoogleMaps: "📍 在谷歌地图中查看",
+        bookVia: "预约渠道:",
+        footerDesc: "为赴韩国际游客连接首尔正宗非医疗骨筋小脸、头部水疗及身体护理店家。",
+        supportsText: "支持语言:",
+        conciergeChips: {
+          gangnam: "📍 江南",
+          myeongdong: "📍 明洞",
+          hongdae: "📍 弘大",
+          gyungrak: "面部轮廓 (小脸)",
+          headspa: "头部水疗与头皮",
+          skincare: "面部护肤",
+          bodycare: "身体护理"
+        }
+      }
+    };
+
+    // Category Concerns Translation Lookup
+    const concernTranslations = {
+      "Facial Contour (Gyungrak)": {
+        en: "Facial Contour (Gyungrak)",
+        zh: "面部轮廓 (韩式小脸)"
+      },
+      "Head Spa & Scalp": {
+        en: "Head Spa & Scalp",
+        zh: "头部水疗与头皮"
+      },
+      "Facial Skincare": {
+        en: "Facial Skincare",
+        zh: "面部护肤"
+      },
+      "Body Care": {
+        en: "Body Care",
+        zh: "身体护理"
+      }
+    };
+
+    // Region Translation Lookup
+    const regionTranslations = {
+      "Gangnam": { en: "Gangnam", zh: "江南" },
+      "Myeongdong": { en: "Myeongdong", zh: "明洞" },
+      "Hongdae": { en: "Hongdae", zh: "弘大" }
+    };
+
+    // -------------------------------------------------------------
+    // Pure Aesthetic & Spa Mock Data
+    // -------------------------------------------------------------
+    const shopsData = [
+      // ==================== MYEONGDONG REGION ====================
+      {
+        id: 1,
+        name: "Mr. Park's Premium Head Spa",
+        nameKr: "박선생 헤드스파 명동",
+        region: "Myeongdong",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
+        description: "A trusted wellness sanctuary with a 28-year heritage, offering personalized scalp therapies and holistic ear-clearing treatments designed by a former academic beauty professor.",
+        descriptionChn: "拥有28年历史的资深健康水疗中心，由曾负责总统夫人护肤的资深美容学教授创立，提供高度定制化的头皮理疗与独特的传统耳道温热疗法。",
+        tags: ["Head Spa & Scalp", "Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Myeongdong Sta. Exit 10 (2 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Mr.+Park%27s+Head+SPA+Myeongdong",
+        instaUrl: "https://www.instagram.com/",
+        wechatId: "MrPark_HeadSpa_MD",
+        whatsappUrl: "#"
+      },
+      {
+        id: 2,
+        name: "O Hui & Whoo Spa Myeongdong",
+        nameKr: "오휘&후 스파 명동점",
+        region: "Myeongdong",
+        rating: 4.7,
+        image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80",
+        description: "A high-end luxury spa brand leveraging LG Household & Health Care's premier formulations, 'Whoo' and 'O Hui,' delivering intensive anti-aging facial and body rituals.",
+        descriptionChn: "采用LG生活健康旗下顶级护肤品牌“后（Whoo）”与“欧惠（O Hui）”的高级美疗SPA，专为国际VIP旅客提供深层抗衰老面部及身体护理。",
+        tags: ["Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Myeongdong Sta. Exit 6 (5 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=O+HUI+%26+WHOO+SPA+Myeongdong",
+        instaUrl: "https://www.instagram.com/_ohuispa_myeongdong/",
+        wechatId: "Available via WeChat",
+        whatsappUrl: "#"
+      },
+
+      // ==================== GANGNAM / CHEONGDAM REGION ====================
+      {
+        id: 3,
+        name: "Sulwhasoo Spa Gangnam",
+        nameKr: "설화수 스파 강남 (도산 플래그십)",
+        region: "Gangnam",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=800&q=80",
+        description: "A prestigious premium spa integrating Sulwhasoo’s scientific Korean ginseng compounds with signature luxury rituals to restore holistic skin balance.",
+        descriptionChn: "融合雪花秀顶级人参科技配方与奢华韩式护理仪式的殿堂级水疗中心，致力于恢复肌肤整体平衡与深层细胞活力。",
+        tags: ["Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Apgujeong Rodeo Sta. Exit 5 (10 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Sulwhasoo+Spa+Dosan+Flagship+Store",
+        instaUrl: "https://www.instagram.com/sulwhasoo.official/",
+        wechatId: "Official Booking Page",
+        whatsappUrl: "#"
+      },
+      {
+        id: 4,
+        name: "Yakson Myungga Gangnam Main Branch",
+        nameKr: "약손명가 강남본점",
+        region: "Gangnam",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80",
+        description: "The pioneer of traditional Korean 'Golki' therapy, renowned for non-invasive facial bone realignment, natural symmetry refinement, and deep aesthetic body contouring.",
+        descriptionChn: "韩国传统“骨气疗法”的鼻祖，以非手术面部骨骼对齐、重塑自然对称美及深层经络塑形而享誉全球。",
+        tags: ["Facial Contour (Gyungrak)", "Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Gangnam Sta. Exit 12 (3 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Yakson+Myungga+Gangnam",
+        instaUrl: "https://www.instagram.com/yaksonmyungga_official/",
+        wechatId: "Available via WeChat",
+        whatsappUrl: "#"
+      },
+      {
+        id: 5,
+        name: "Cclime Sinsa Main Branch",
+        nameKr: "끌리메 신사본점",
+        region: "Gangnam",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80",
+        description: "An innovative aesthetic clinic famous for its patented facial muscle lifting techniques that reduce jawline volume and enhance skin elasticity without down-time.",
+        descriptionChn: "以独家专利的肌肉深层提升技术而闻名的创新美学中心，无需恢复期即可显著收紧下颌线并增强面部紧致度。",
+        tags: ["Facial Contour (Gyungrak)", "Facial Skincare"],
+        languages: ["English", "Chinese"],
+        subway: "Sinsa Sta. Exit 8 (5 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Cclime+Sinsa",
+        instaUrl: "https://www.instagram.com/cclime_official/",
+        wechatId: "Available via WeChat",
+        whatsappUrl: "#"
+      },
+      {
+        id: 6,
+        name: "Kyulyigoen Esthetic Cheongdam",
+        nameKr: "결이고은 에스테틱 청담점",
+        region: "Gangnam",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
+        description: "A premier aesthetic lounge specializing in highly precise 'Golki' body-toning and custom facial reshaping programs designed for weddings and targeted body transformations.",
+        descriptionChn: "专注于高精度骨气经络塑形、面部精细雕琢及定制化新妇婚前面部与身体特护的高端美容会所。",
+        tags: ["Facial Contour (Gyungrak)", "Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Cheongdam Sta. Exit 9 (3 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Kyulyigoen+Cheongdam",
+        instaUrl: "https://www.instagram.com/kyulyigoen_cheongdam/",
+        wechatId: "Available via WeChat",
+        whatsappUrl: "#"
+      },
+
+      // ==================== HONGDAE / YEONNAM REGION ====================
+      {
+        id: 7,
+        name: "Areuke Spa Hongdae",
+        nameKr: "아르케스파 홍대점",
+        region: "Hongdae",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+        description: "A scientific skincare sanctuary using professional aesthetic-grade prescription cosmetics based on detailed skin diagnostic analysis to rebuild natural skin barriers.",
+        descriptionChn: "依托高科技数字化皮肤屏障诊断系统，使用专业美学级处方妆品进行科学调配修复的高阶定制美疗中心。",
+        tags: ["Facial Skincare", "Body Care"],
+        languages: ["English", "Chinese"],
+        subway: "Hongik Univ. Sta. Exit 9 (5 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Areuke+Spa+Hongdae",
+        instaUrl: "https://www.instagram.com/areukespa_official/",
+        wechatId: "Official Web Booking",
+        whatsappUrl: "#"
+      },
+      {
+        id: 8,
+        name: "Cclime Hongdae",
+        nameKr: "끌리메 홍대점",
+        region: "Hongdae",
+        rating: 4.8,
+        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+        description: "A trend-setting aesthetic salon loved by global youngsters, offering dynamic facial bone and muscle sculpting therapies for an instant V-line effect.",
+        descriptionChn: "深受全球年轻群体及网红博主追捧的轮廓美学沙龙，提供能够即时展现V脸紧致轮廓的动态面部肌肉精雕理疗。",
+        tags: ["Facial Contour (Gyungrak)", "Facial Skincare"],
+        languages: ["English", "Chinese"],
+        subway: "Hongik Univ. Sta. Exit 9 (3 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Cclime+Hongdae",
+        instaUrl: "https://www.instagram.com/cclime_hongdae/",
+        wechatId: "Available via WeChat",
+        whatsappUrl: "Available via WhatsApp"
+      },
+      {
+        id: 9,
+        name: "Seian Yeonnam",
+        nameKr: "세이안 연남",
+        region: "Hongdae",
+        rating: 4.9,
+        image: "https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80",
+        description: "A sensory head spa center featuring advanced scalp microscopic imaging diagnostics alongside immersive warm hydro-waterfall treatments to alleviate systemic stress.",
+        descriptionChn: "融合高倍率微观头皮影像诊断与沉浸式温热循环瀑布水疗，专为舒缓都市压力、呵护发肌健康打造的时尚理疗沙龙。",
+        tags: ["Head Spa & Scalp"],
+        languages: ["English", "Chinese"],
+        subway: "Hongik Univ. Sta. Exit 3 (7 mins walk)",
+        googleMapUrl: "https://www.google.com/maps/search/?api=1&query=Seian+Yeonnam",
+        instaUrl: "https://www.instagram.com/seian_yeonnam/",
+        wechatId: "Mobile Direct Booking",
+        whatsappUrl: "#"
+      }
+    ];
+
+    // -------------------------------------------------------------
+    // Application State Variables
+    // -------------------------------------------------------------
+    let activeSiteLang = 'en'; // 'en' | 'zh'
+    let currentFilterLang = 'all'; // 'all' | 'en' | 'zh'
+    let selectedRegions = new Set(['Gangnam', 'Myeongdong', 'Hongdae']);
+    let selectedConcerns = new Set();
+    let currentSort = 'subway';
+    let toastTimeout;
+
+    // DOM Elements (declared globally, initialized inside DOMContentLoaded)
+    let container, countLabel, sortSelect, clearBtn;
+    let headerLangEn, headerLangZh;
+    let langBtns = [];
+    let regionCheckboxes = [];
+    let tagBtns = [];
+    let conciergeLangBtns = [];
+    let conciergeRegionChips = [];
+    let conciergeConcernChips = [];
+    let conciergeSubmitBtn;
+
+    // -------------------------------------------------------------
+    // Toast Notification System
+    // -------------------------------------------------------------
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastText = document.getElementById('toast-text');
+      if (toast && toastText) {
+        toastText.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 2500);
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Dynamic Booking Link/Text Click Handler
+    // -------------------------------------------------------------
+    function handleBookingClick(channel, value, shopName) {
+      if (!value || value === '#') {
+        const fallbackMsg = activeSiteLang === 'zh' ?
+          `未提供 ${channel} 链接。请使用侧边栏预约助手复制预约信息，通过其他渠道联系商家。` :
+          `No direct ${channel} link provided. Please use the Booking Assistant to copy the booking template and message them.`;
+        showToast(fallbackMsg);
+        return;
+      }
+
+      if (channel === 'Instagram') {
+        let url = value.trim();
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://' + url;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'WhatsApp') {
+        let url = value.trim();
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          if (url.startsWith('wa.me/')) {
+            url = 'https://' + url;
+          } else {
+            const cleanPhone = url.replace(/[^0-9]/g, '');
+            url = 'https://wa.me/' + cleanPhone;
+          }
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'WeChat') {
+        const checkValue = value.trim();
+        if (checkValue.startsWith('http://') || checkValue.startsWith('https://')) {
+          window.open(checkValue, '_blank', 'noopener,noreferrer');
+        } else {
+          navigator.clipboard.writeText(checkValue).then(() => {
+            showToast(`WeChat ID copied: ${checkValue} (Paste in WeChat app)`);
+          }).catch(() => {
+            showToast(`WeChat ID: ${checkValue}`);
+          });
+        }
+      } else {
+        if (value.startsWith('http://') || value.startsWith('https://')) {
+          window.open(value, '_blank', 'noopener,noreferrer');
+        } else {
+          navigator.clipboard.writeText(value).then(() => {
+            showToast(`Copied: ${value}`);
+          });
+        }
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Copy Booking Template to Clipboard Function
+    // -------------------------------------------------------------
+    function copyBookingTemplate() {
+      const isZh = activeSiteLang === 'zh';
+      let concernText = isZh ? '[ 护理项目名称 ]' : '[ Treatment Care Name ]';
+      if (selectedConcerns.size > 0) {
+        const list = Array.from(selectedConcerns).map(c => concernTranslations[c] ? concernTranslations[c][activeSiteLang] : c);
+        concernText = list.join(', ');
+      }
+
+      let template = '';
+      if (isZh) {
+        template = `您好！我在 K-AestheticFinder 上看到了贵店的信息，想咨询并预约体验：\n\n- 所选护理项目：${concernText}\n- 期望日期与时间：[ 例如：10月15日下午 2:00 ]\n- 预约人数：[ 1位 / 2位 ]\n\n请问这个时间段可以预约吗？谢谢！`;
+      } else {
+        template = `Hello! I found your shop on K-AestheticFinder and would like to request a booking.\n\n- Selected Treatment Care: ${concernText}\n- Preferred Date & Time: [ e.g., Oct 15th, 2:00 PM ]\n- Guest Count: [ 1 Person / 2 People ]\n\nPlease let me know if this slot is available. Thank you!`;
+      }
+
+      const successMsg = isZh ? '预约文本已复制到剪贴板！' : 'Booking template copied to clipboard!';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(template).then(() => showToast(successMsg)).catch(() => fallbackCopyText(template, successMsg));
+      } else {
+        fallbackCopyText(template, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast(activeSiteLang === 'zh' ? '复制失败，请手动复制' : 'Failed to copy template');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -------------------------------------------------------------
+    // Site-wide Language Switcher (i18n Logic)
+    // -------------------------------------------------------------
+    function updateSiteLanguage(lang) {
+      activeSiteLang = lang;
+      const dict = translations[lang];
+      if (!dict) return;
+
+      if (headerLangEn && headerLangZh) {
+        if (lang === 'en') {
+          headerLangEn.className = "header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-luxury-700 text-white shadow-sm";
+          headerLangZh.className = "header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100";
+        } else {
+          headerLangZh.className = "header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-luxury-700 text-white shadow-sm";
+          headerLangEn.className = "header-lang-btn px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-stone-600 hover:text-stone-900 hover:bg-stone-100";
+        }
+      }
+
+      const setElText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const setElHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      setElText('hero-badge', dict.heroBadge);
+      setElHtml('hero-title', dict.heroTitle);
+      setElHtml('hero-subtitle', dict.heroSubtitle);
+      setElText('concierge-card-title', dict.conciergeTitle);
+      setElText('concierge-card-step-badge', dict.conciergeStepBadge);
+      setElText('concierge-step1-label', dict.conciergeStep1);
+      setElText('concierge-step2-label', dict.conciergeStep2);
+      setElText('concierge-step3-label', dict.conciergeStep3);
+      setElText('concierge-submit-text', dict.conciergeSubmit);
+
+      if (conciergeRegionChips) {
+        conciergeRegionChips.forEach(chip => {
+          const region = chip.dataset.conciergeRegion;
+          const labelSpan = chip.querySelector('.region-chip-label');
+          if (labelSpan) {
+            if (region === 'Gangnam') labelSpan.textContent = dict.conciergeChips.gangnam;
+            if (region === 'Myeongdong') labelSpan.textContent = dict.conciergeChips.myeongdong;
+            if (region === 'Hongdae') labelSpan.textContent = dict.conciergeChips.hongdae;
+          }
+        });
+      }
+
+      if (conciergeConcernChips) {
+        conciergeConcernChips.forEach(chip => {
+          const concern = chip.dataset.conciergeConcern;
+          const labelSpan = chip.querySelector('.concern-chip-label');
+          if (labelSpan) {
+            if (concern === 'Facial Contour (Gyungrak)') labelSpan.textContent = dict.conciergeChips.gyungrak;
+            if (concern === 'Head Spa & Scalp') labelSpan.textContent = dict.conciergeChips.headspa;
+            if (concern === 'Facial Skincare') labelSpan.textContent = dict.conciergeChips.skincare;
+            if (concern === 'Body Care') labelSpan.textContent = dict.conciergeChips.bodycare;
+          }
+        });
+      }
+
+      setElText('filter-header-title', dict.filterHeader);
+      setElText('clear-filters-btn', dict.clearAll);
+      setElText('filter-lang-label', dict.filterLangLabel);
+      setElText('filter-region-label', dict.filterRegionLabel);
+      setElText('region-gangnam-text', dict.regionGangnam);
+      setElText('region-myeongdong-text', dict.regionMyeongdong);
+      setElText('region-hongdae-text', dict.regionHongdae);
+      setElText('filter-concerns-label', dict.filterConcernsLabel);
+      setElText('booking-assistant-title', dict.bookingAssistantTitle);
+      setElText('booking-assistant-subtext', dict.bookingAssistantSubtext);
+      setElText('copy-btn-text', dict.copyTemplateBtn);
+
+      if (tagBtns) {
+        tagBtns.forEach(btn => {
+          const concern = btn.dataset.concern;
+          const labelSpan = btn.querySelector('.concern-sidebar-label');
+          if (labelSpan && concernTranslations[concern]) {
+            labelSpan.textContent = concernTranslations[concern][lang];
+          }
+        });
+      }
+
+      setElText('results-title', dict.resultsTitle);
+      setElText('sort-label', dict.sortBy);
+      setElText('opt-subway', dict.sortSubway);
+      setElText('opt-rating', dict.sortRating);
+      setElText('footer-desc', dict.footerDesc);
+      render();
+    }
+
+    // -------------------------------------------------------------
+    // Filter and Sort Processing
+    // -------------------------------------------------------------
+    function getFilteredAndSortedShops() {
+      return shopsData.filter(shop => {
+        if (currentFilterLang === 'en' && !shop.languages.includes('English')) return false;
+        if (currentFilterLang === 'zh' && !shop.languages.includes('Chinese')) return false;
+        if (selectedRegions.size > 0 && !selectedRegions.has(shop.region)) return false;
+        if (selectedConcerns.size > 0) {
+          const shopConcerns = shop.tags || shop.concerns || [];
+          const hasMatch = Array.from(selectedConcerns).some(c => {
+            return shopConcerns.some(st => {
+              const stLower = st.toLowerCase();
+              const cLower = c.toLowerCase();
+              return stLower.includes(cLower) || cLower.includes(stLower);
+            });
+          });
+          if (!hasMatch) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (currentSort === 'subway') {
+          const distA = parseInt((a.subway || '').match(/(\d+)\s*min/i)?.[1] || '5');
+          const distB = parseInt((b.subway || '').match(/(\d+)\s*min/i)?.[1] || '5');
+          return distA - distB;
+        } else if (currentSort === 'rating') {
+          return b.rating - a.rating;
+        }
+        return 0;
+      });
+    }
+
+    // -------------------------------------------------------------
+    // Render Function (Supports Dynamic Language Card Output)
+    // -------------------------------------------------------------
+    function render() {
+      if (!container || !countLabel) return;
+      const shops = getFilteredAndSortedShops();
+      const dict = translations[activeSiteLang];
+      countLabel.textContent = dict.showingCount(shops.length);
+
+      if (shops.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-12 text-center border border-stone-200/60 shadow-sm space-y-4"><div class="w-16 h-16 bg-luxury-100 text-luxury-600 rounded-full flex items-center justify-center mx-auto text-2xl">🔍</div><h4 class="text-xl font-serif font-semibold text-stone-800">${dict.noShopsTitle}</h4><p class="text-stone-500 text-sm max-w-md mx-auto">${dict.noShopsDesc}</p><button onclick="resetFilters()" class="inline-block bg-luxury-700 hover:bg-luxury-800 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer">${dict.resetBtn}</button></div>`;
+        return;
+      }
+
+      container.innerHTML = shops.map(shop => {
+        const title = shop.name;
+        const subtitleKr = shop.nameKr ? `<span class="text-xs text-stone-400 font-sans block mb-1.5">${shop.nameKr}</span>` : '';
+        const description = activeSiteLang === 'zh' ? (shop.descriptionChn || shop.description) : (shop.description || shop.descriptionEn);
+        const regionText = regionTranslations[shop.region] ? regionTranslations[shop.region][activeSiteLang] : shop.region;
+        const shopConcerns = shop.tags || shop.concerns || [];
+        const concernBadges = shopConcerns.map(c => `<span class="px-2.5 py-1 text-[10px] font-semibold bg-luxury-50 text-luxury-700 rounded-md border border-luxury-100">${concernTranslations[c] ? concernTranslations[c][activeSiteLang] : c}</span>`).join('');
+        const langText = activeSiteLang === 'zh' ? (shop.languages.includes('Chinese') && shop.languages.includes('English') ? '英语 & 中文' : shop.languages.join(' & ')) : shop.languages.join(' & ');
+
+        const buttons = [];
+        if (shop.instaUrl && shop.instaUrl !== '#' && shop.instaUrl.trim() !== '') {
+          if (shop.id === 1) {
+            buttons.push(`<button onclick="window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer')" class="flex-1 flex items-center justify-center gap-1 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white text-[10px] font-semibold py-2 px-1 rounded-xl transition-all shadow-sm cursor-pointer">Insta DM</button>`);
+          } else {
+            buttons.push(`<button onclick="handleBookingClick('Instagram', '${shop.instaUrl}', '${title}')" class="flex-1 flex items-center justify-center gap-1 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white text-[10px] font-semibold py-2 px-1 rounded-xl transition-all shadow-sm cursor-pointer">Insta DM</button>`);
+          }
+        }
+        if (shop.wechatId && shop.wechatId !== '#' && shop.wechatId.trim() !== '') {
+          if (shop.id === 1) {
+            buttons.push(`<button onclick="navigator.clipboard.writeText('MrPark_HeadSpa_MD').then(() => { showToast('WeChat ID copied: MrPark_HeadSpa_MD (Paste in WeChat app)'); })" class="flex-1 flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold py-2 px-1 rounded-xl transition-all shadow-sm cursor-pointer">WeChat</button>`);
+          } else {
+            buttons.push(`<button onclick="handleBookingClick('WeChat', '${shop.wechatId}', '${title}')" class="flex-1 flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold py-2 px-1 rounded-xl transition-all shadow-sm cursor-pointer">WeChat</button>`);
+          }
+        }
+        if (shop.whatsappUrl && shop.whatsappUrl !== '#' && shop.whatsappUrl.trim() !== '') {
+          buttons.push(`<button onclick="handleBookingClick('WhatsApp', '${shop.whatsappUrl}', '${title}')" class="flex-1 flex items-center justify-center gap-1 bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-semibold py-2 px-1 rounded-xl transition-all shadow-sm cursor-pointer">WhatsApp</button>`);
+        }
+
+        const bookingBlock = buttons.length > 0
+          ? `<div class="space-y-1">
+               <span class="text-[10px] font-semibold text-stone-400 uppercase tracking-wider block">${dict.bookVia}</span>
+               <div class="flex gap-1.5 w-full">${buttons.join('')}</div>
+             </div>`
+          : '';
+
+        return `<article class="bg-white rounded-3xl overflow-hidden border border-stone-150 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"><div class="relative h-52 overflow-hidden bg-stone-100"><img src="${shop.image}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md text-stone-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm">${regionText}</span><div class="absolute top-3.5 right-3.5 bg-amber-400 text-stone-950 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">★ ${shop.rating}</div></div><div class="p-5 flex-grow flex flex-col"><h4 class="text-base font-serif font-semibold text-stone-900 mb-0.5 group-hover:text-luxury-600 transition-colors">${title}</h4>${subtitleKr}<div class="w-6 h-0.5 bg-luxury-300 mb-3 group-hover:w-12 transition-all duration-500"></div><p class="text-stone-500 text-xs font-light leading-relaxed mb-4">${description}</p><div class="flex flex-wrap gap-1 mb-4">${concernBadges}</div><div class="space-y-1.5 mt-auto pt-3 border-t border-stone-100 text-xs text-stone-500"><div class="flex items-center gap-1.5 text-stone-600 font-medium"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-luxury-600 flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.856.12-1.685.344-2.47" /></svg><span>${dict.supportsText} ${langText}</span></div><div class="flex items-center gap-1.5 text-stone-500"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4 text-amber-700 flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg><span>${shop.subway}</span></div></div></div><div class="px-5 pb-5 pt-3 border-t border-stone-100 bg-stone-50/50 space-y-3"><div class="flex items-center justify-between"><a href="${shop.googleMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-stone-500 hover:text-stone-900 text-xs font-semibold transition-colors"><span>${dict.viewGoogleMaps}</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg></a></div>${bookingBlock}</div></article>`;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------
+    // Reset Filters Function
+    // -------------------------------------------------------------
+    function resetFilters() {
+      currentFilterLang = 'all';
+      selectedRegions = new Set(['Gangnam', 'Myeongdong', 'Hongdae']);
+      selectedConcerns = new Set();
+      currentSort = 'subway';
+
+      if (sortSelect) sortSelect.value = 'subway';
+
+      if (langBtns) {
+        langBtns.forEach(btn => {
+          if (btn.dataset.lang === 'all') btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+      }
+
+      if (regionCheckboxes) {
+        regionCheckboxes.forEach(cb => {
+          cb.checked = true;
+        });
+      }
+
+      if (tagBtns) {
+        tagBtns.forEach(btn => {
+          btn.classList.remove('active');
+        });
+      }
+
+      // Reset Concierge Card Choices
+      if (conciergeLangBtns) {
+        conciergeLangBtns.forEach(btn => {
+          if (btn.dataset.conciergeLang === 'en') btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+      }
+      if (conciergeRegionChips) {
+        conciergeRegionChips.forEach(chip => chip.classList.add('active'));
+      }
+      if (conciergeConcernChips) {
+        conciergeConcernChips.forEach(chip => chip.classList.remove('active'));
+      }
+
+      render();
+    }
+
+    // Attach inline-referenced event functions to window for safety
+    window.copyBookingTemplate = copyBookingTemplate;
+    window.resetFilters = resetFilters;
+    window.handleBookingClick = handleBookingClick;
+    window.showToast = showToast;
+
+    // -------------------------------------------------------------
+    // Event Listeners Registration
+    // -------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // DOM Elements Initialization
+      container = document.getElementById('shop-list-container');
+      countLabel = document.getElementById('shop-count-label');
+      sortSelect = document.getElementById('sort-select');
+      clearBtn = document.getElementById('clear-filters-btn');
+
+      headerLangEn = document.getElementById('header-lang-en');
+      headerLangZh = document.getElementById('header-lang-zh');
+
+      langBtns = document.querySelectorAll('.lang-btn');
+      regionCheckboxes = document.querySelectorAll('.region-checkbox');
+      tagBtns = document.querySelectorAll('.tag-btn');
+
+      // Concierge Elements
+      conciergeLangBtns = document.querySelectorAll('.concierge-lang-btn');
+      conciergeRegionChips = document.querySelectorAll('.concierge-region-chip');
+      conciergeConcernChips = document.querySelectorAll('.concierge-concern-chip');
+      conciergeSubmitBtn = document.getElementById('concierge-submit-btn');
+
+      // Bind Switcher Buttons
+      if (headerLangEn) {
+        headerLangEn.addEventListener('click', () => {
+          updateSiteLanguage('en');
+        });
+      }
+      if (headerLangZh) {
+        headerLangZh.addEventListener('click', () => {
+          updateSiteLanguage('zh');
+        });
+      }
+
+      // Language Filter Buttons in Sidebar
+      if (langBtns) {
+        langBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentFilterLang = btn.dataset.lang;
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+          });
+        });
+      }
+
+      // Region Checkboxes
+      if (regionCheckboxes) {
+        regionCheckboxes.forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              selectedRegions.add(cb.value);
+            } else {
+              selectedRegions.delete(cb.value);
+            }
+            render();
+          });
+        });
+      }
+
+      // Concern Tags Buttons
+      if (tagBtns) {
+        tagBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const concern = btn.dataset.concern;
+            if (selectedConcerns.has(concern)) {
+              selectedConcerns.delete(concern);
+              btn.classList.remove('active');
+            } else {
+              selectedConcerns.add(concern);
+              btn.classList.add('active');
+            }
+            render();
+          });
+        });
+      }
+
+      // Sort Select
+      if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+          currentSort = e.target.value;
+          render();
+        });
+      }
+
+      // Clear All Button
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          resetFilters();
+        });
+      }
+
+      // Concierge Interactivity Event Handlers
+      if (conciergeLangBtns) {
+        conciergeLangBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            conciergeLangBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      }
+
+      if (conciergeRegionChips) {
+        conciergeRegionChips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            chip.classList.toggle('active');
+          });
+        });
+      }
+
+      if (conciergeConcernChips) {
+        conciergeConcernChips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            chip.classList.toggle('active');
+          });
+        });
+      }
+
+      // Concierge Submit Button Handler
+      if (conciergeSubmitBtn) {
+        conciergeSubmitBtn.addEventListener('click', () => {
+          // 1. Sync Language Selection
+          const activeConciergeLangBtn = document.querySelector('.concierge-lang-btn.active');
+          const activeConciergeLang = activeConciergeLangBtn ? activeConciergeLangBtn.dataset.conciergeLang : 'en';
+          updateSiteLanguage(activeConciergeLang);
+
+          // 2. Sync Region Selection
+          selectedRegions.clear();
+          if (conciergeRegionChips) {
+            conciergeRegionChips.forEach(chip => {
+              const regionVal = chip.dataset.conciergeRegion;
+              if (chip.classList.contains('active')) {
+                selectedRegions.add(regionVal);
+              }
+            });
+          }
+          // Sync Sidebar Region Checkboxes
+          if (regionCheckboxes) {
+            regionCheckboxes.forEach(cb => {
+              cb.checked = selectedRegions.has(cb.value);
+            });
+          }
+
+          // 3. Sync Concerns Selection
+          selectedConcerns.clear();
+          if (conciergeConcernChips) {
+            conciergeConcernChips.forEach(chip => {
+              const concernVal = chip.dataset.conciergeConcern;
+              if (chip.classList.contains('active')) {
+                selectedConcerns.add(concernVal);
+              }
+            });
+          }
+          // Sync Sidebar Concern Buttons
+          if (tagBtns) {
+            tagBtns.forEach(btn => {
+              if (selectedConcerns.has(btn.dataset.concern)) {
+                btn.classList.add('active');
+              } else {
+                btn.classList.remove('active');
+              }
+            });
+          }
+
+          // 4. Render & Smooth Scroll down to Results Section
+          render();
+          const resultsSec = document.getElementById('results-section');
+          if (resultsSec) {
+            resultsSec.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      // Initial Render & Language Setup
+      updateSiteLanguage('en');
+    });
+  </script>
+
+</body>
+
+</html>
